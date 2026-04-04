@@ -1,5 +1,6 @@
 export const normalizePriceRange = (value = "") =>
   value
+    .replaceAll("ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹", "₹")
     .replaceAll("Ã¢â€šÂ¹", "₹")
     .replaceAll("â‚¹", "₹")
     .replace(/\s+/g, " ")

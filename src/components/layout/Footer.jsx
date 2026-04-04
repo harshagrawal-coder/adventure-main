@@ -1,8 +1,11 @@
-import {
-  FaPaperPlane,
-} from "react-icons/fa";
+import { FaPaperPlane } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { companyLinks, contactItems, quickLinks, socialLinks } from "../../data/footerData";
+import {
+  companyLinks,
+  contactItems,
+  quickLinks,
+  socialLinks,
+} from "../../data/footerData";
 
 const FooterLink = ({ to, children }) => (
   <Link
@@ -34,7 +37,8 @@ const Footer = () => (
           </Link>
 
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">
-            Premium India getaways with smoother planning, curated stays, and a travel team that stays with you throughout the journey.
+            Premium India getaways with smoother planning, curated stays, and a travel team that
+            stays with you throughout the journey.
           </p>
 
           <p className="mt-4 text-sm font-semibold text-orange-300">
@@ -106,30 +110,12 @@ const Footer = () => (
               </a>
             ))}
           </div>
-
-          <div className="mt-6 rounded-[1.5rem] border border-white/10 bg-white/8 p-4 shadow-lg backdrop-blur-md">
-            <p className="text-sm font-semibold text-white">Newsletter</p>
-            <p className="mt-2 text-sm text-slate-300">
-              Get fresh travel ideas and exclusive offers in your inbox.
-            </p>
-
-            <div className="mt-4 flex flex-col gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none backdrop-blur-md transition-all duration-300 focus:border-orange-400/40 focus:ring-2 focus:ring-orange-400/20"
-              />
-              <button className="rounded-xl bg-orange-500 px-4 py-3 text-sm font-black uppercase tracking-[0.18em] text-white shadow-lg shadow-orange-500/20 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-orange-600 hover:shadow-xl hover:shadow-orange-500/30">
-                Subscribe
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 
       <div className="mt-12 border-t border-white/10 pt-6">
         <div className="flex flex-col items-center justify-between gap-4 text-center text-sm text-slate-400 md:flex-row md:text-left">
-          <p>© 2026 Prime Holiday. All rights reserved.</p>
+          <p>(c) 2026 Prime Holiday. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link to="/privacy" className="transition-colors duration-300 hover:text-orange-400">
               Privacy Policy

@@ -5,16 +5,18 @@ import GalleryGrid from "../components/gallery/GalleryGrid";
 import Lightbox from "../components/gallery/Lightbox";
 import FeaturedDestinationsRow from "../components/gallery/FeaturedDestinationsRow";
 import GalleryCTASection from "../components/gallery/GalleryCTASection";
-import { galleryCategories, galleryItems } from "../data/galleryItems";
+import { galleryCategories } from "../data/galleryItems";
+import { useGallery } from "../context/GalleryContext";
 
 const GalleryPage = () => {
+  const { images: galleryItems } = useGallery();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeItem, setActiveItem] = useState(null);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === "All") return galleryItems;
     return galleryItems.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, galleryItems]);
 
   const activeIndex = filteredItems.findIndex((item) => item.id === activeItem?.id);
 

@@ -1,32 +1,104 @@
-import React from "react";
-import { Route, Routes } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import BlogPage from "./pages/BlogPage";
-import BlogDetailsPage from "./pages/BlogDetailsPage";
-import ContactPage from "./pages/ContactPage";
-import TourPage from "./pages/TourPage";
-import TourDetailsPage from "./pages/TourDetailsPage";
-import GalleryPage from "./pages/GalleryPage";
+import React, { Suspense, lazy } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
+import PageLoader from "./components/ui/PageLoader";
+import ProtectedRoute from "./admin/routes/ProtectedRoute";
+import AdminLayout from "./admin/layout/AdminLayout";
 
-const App = () => {
-  return (
-    <MainLayout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/blog/:slug" element={<BlogDetailsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/tour" element={<TourPage />} />
-        <Route path="/tours" element={<TourPage />} />
-        <Route path="/tour/:id" element={<TourDetailsPage />} />
-        <Route path="/tours/:id" element={<TourDetailsPage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-      </Routes>
-    </MainLayout>
-  );
-};
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogDetailsPage = lazy(() => import("./pages/BlogDetailsPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+const TourPage = lazy(() => import("./pages/TourPage"));
+const TourDetailsPage = lazy(() => import("./pages/TourDetailsPage"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage"));
+
+const AdminLoginPage = lazy(() => import("./admin/pages/Login"));
+const AdminDashboardPage = lazy(() => import("./admin/pages/Dashboard"));
+const AdminBookingsPage = lazy(() => import("./admin/pages/Bookings"));
+const AdminToursPage = lazy(() => import("./admin/pages/Tours"));
+const AdminAddTourPage = lazy(() => import("./admin/pages/AddTour"));
+const AdminBlogPage = lazy(() => import("./admin/pages/Blog"));
+const AdminAddBlogPage = lazy(() => import("./admin/pages/AddBlog"));
+const AdminUsersPage = lazy(() => import("./admin/pages/Users"));
+const AdminMessagesPage = lazy(() => import("./admin/pages/Messages"));
+const AdminGalleryPage = lazy(() => import("./admin/pages/Gallery"));
+const AdminSettingsPage = lazy(() => import("./admin/pages/Settings"));
+
+// User Dashboard
+const UserLayout = lazy(() => import("./user/layout/UserLayout"));
+const DashboardHome = lazy(() => import("./user/pages/DashboardHome"));
+const Bookings = lazy(() => import("./user/pages/Bookings"));
+const SavedTrips = lazy(() => import("./user/pages/SavedTrips"));
+const Profile = lazy(() => import("./user/pages/Profile"));
+
+const PublicApp = () => (
+  <MainLayout>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog/:slug" element={<BlogDetailsPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/tour" element={<TourPage />} />
+      <Route path="/tours" element={<TourPage />} />
+      <Route path="/tour/:id" element={<TourDetailsPage />} />
+      <Route path="/tours/:id" element={<TourDetailsPage />} />
+      <Route path="/gallery" element={<GalleryPage />} />
+    </Routes>
+  </MainLayout>
+);
+
+const UserApp = () => (
+  <Routes>
+    <Route path="/" element={<UserLayout />}>
+      <Route index element={<DashboardHome />} />
+      <Route path="bookings" element={<Bookings />} />
+      <Route path="saved" element={<SavedTrips />} />
+      <Route path="profile" element={<Profile />} />
+    </Route>
+  </Routes>
+);
+
+const AdminApp = () => (
+  <Routes>
+    <Route path="login" element={<AdminLoginPage />} />
+    <Route
+      path=""
+      element={
+        <ProtectedRoute>
+          <AdminLayout />
+        </ProtectedRoute>
+      }
+    >
+      <Route index element={<AdminDashboardPage />} />
+      <Route path="bookings" element={<AdminBookingsPage />} />
+      <Route path="tours" element={<AdminToursPage />} />
+      <Route path="tours/new" element={<AdminAddTourPage />} />
+      <Route path="blog" element={<AdminBlogPage />} />
+      <Route path="blog/new" element={<AdminAddBlogPage />} />
+      <Route path="users" element={<AdminUsersPage />} />
+      <Route path="messages" element={<AdminMessagesPage />} />
+      <Route path="gallery" element={<AdminGalleryPage />} />
+      <Route path="settings" element={<AdminSettingsPage />} />
+    </Route>
+    <Route path="*" element={<Navigate to="/admin" replace />} />
+  </Routes>
+);
+
+const App = () => (
+  <Suspense fallback={<PageLoader />}>
+    <Routes>
+      <Route path="/admin/*" element={<AdminApp />} />
+      <Route path="/dashboard/*" element={<UserApp />} />
+      <Route path="/*" element={<PublicApp />} />
+    </Routes>
+  </Suspense>
+);
 
 export default App;

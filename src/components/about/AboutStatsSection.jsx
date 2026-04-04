@@ -42,7 +42,7 @@ const AboutStatsSection = () => (
           Trust Builder
         </p>
         <h2 className="text-3xl font-black tracking-tight text-white md:text-5xl">
-          Numbers that reflect the journeys we’ve helped shape.
+          Numbers that reflect the journeys we've helped shape.
         </h2>
       </motion.div>
 

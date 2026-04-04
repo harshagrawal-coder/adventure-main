@@ -81,7 +81,7 @@ const TourDetail = ({ tour, relatedTours }) => (
             </p>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-xl shadow-[0_24px_80px_rgba(15,23,42,0.28)]">
+          <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.28)] backdrop-blur-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.26em] text-white/55">
@@ -92,7 +92,7 @@ const TourDetail = ({ tour, relatedTours }) => (
                 </p>
               </div>
               <div className="rounded-full bg-black/25 px-4 py-2 text-sm font-black text-white backdrop-blur-md">
-                <span className="mr-1 text-yellow-400">★</span>
+                <FaStar className="mr-1 inline text-yellow-400" />
                 {tour.rating}
               </div>
             </div>

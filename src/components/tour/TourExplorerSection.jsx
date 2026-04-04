@@ -3,7 +3,7 @@ import { FaFilter, FaTimes } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { useTourFilters } from "../../hooks/useTourFilters";
-import toursData from "../../data/toursData.json";
+import { useTours } from "../../context/TourContext";
 import TourFiltersContent from "./TourFiltersContent";
 import TourGrid from "./TourGrid";
 import TourHeroBanner from "./TourHeroBanner";
@@ -28,6 +28,7 @@ const vibeToCategoryMap = {
 };
 
 const TourExplorerSection = () => {
+  const { tours } = useTours();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategoryFromUrl = useMemo(
     () => searchParams.get("category")?.toLowerCase() || "",
@@ -65,11 +66,13 @@ const TourExplorerSection = () => {
   }, []);
 
   useEffect(() => {
-    toursData.forEach((tour) => {
-      const image = new Image();
-      image.src = tour.image;
+    tours.forEach((tour) => {
+      if (tour.image) {
+        const image = new Image();
+        image.src = tour.image;
+      }
     });
-  }, []);
+  }, [tours]);
 
   const updateCategoryInUrl = (value) => {
     const nextCategory = value === "All Vibes" ? "" : vibeToCategoryMap[value] || value.toLowerCase();

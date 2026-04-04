@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import toursData from "../data/toursData.json";
+import { useTours } from "../context/TourContext";
 import locationData from "../data/locationData.json";
 
 const parsePrice = (priceStr) => {
@@ -9,6 +9,7 @@ const parsePrice = (priceStr) => {
 };
 
 export const useTourFilters = ({ selectedVibeExternal } = {}) => {
+  const { tours } = useTours();
   const [selectedRegion, setSelectedRegion] = useState("");
   const [selectedStates, setSelectedStates] = useState([]);
   const [selectedCities, setSelectedCities] = useState([]);
@@ -49,29 +50,29 @@ export const useTourFilters = ({ selectedVibeExternal } = {}) => {
 
   const filteredTours = useMemo(
     () =>
-      toursData.filter((tour) => {
-      const matchVibe =
-        selectedVibe === "All Vibes" || tour.mood?.toLowerCase() === selectedVibe.toLowerCase();
-      const matchRegion = !selectedRegion || tour.region === selectedRegion;
-      const matchState = selectedStates.length === 0 || selectedStates.includes(tour.state);
-      const matchCity = selectedCities.length === 0 || selectedCities.includes(tour.city);
-      const tourDays = tour.days?.toLowerCase() || "";
-      const matchDays =
-        selectedDays === "All Durations" ||
-        (selectedDays === "Same Day" && tourDays.includes("same")) ||
-        (selectedDays === "2-3 Days" && (tourDays.includes("2") || tourDays.includes("3"))) ||
-        (selectedDays === "4+ Days" && parseInt(tourDays, 10) >= 4);
+      tours.filter((tour) => {
+        const matchVibe =
+          selectedVibe === "All Vibes" || tour.mood?.toLowerCase() === selectedVibe.toLowerCase();
+        const matchRegion = !selectedRegion || tour.region === selectedRegion;
+        const matchState = selectedStates.length === 0 || selectedStates.includes(tour.state);
+        const matchCity = selectedCities.length === 0 || selectedCities.includes(tour.city);
+        const tourDays = tour.days?.toLowerCase() || "";
+        const matchDays =
+          selectedDays === "All Durations" ||
+          (selectedDays === "Same Day" && tourDays.includes("same")) ||
+          (selectedDays === "2-3 Days" && (tourDays.includes("2") || tourDays.includes("3"))) ||
+          (selectedDays === "4+ Days" && parseInt(tourDays, 10) >= 4);
 
-      return (
-        matchVibe &&
-        matchRegion &&
-        matchState &&
-        matchCity &&
-        matchDays &&
-        parsePrice(tour.priceRange) <= priceRange
-      );
+        return (
+          matchVibe &&
+          matchRegion &&
+          matchState &&
+          matchCity &&
+          matchDays &&
+          parsePrice(tour.priceRange) <= priceRange
+        );
       }),
-    [selectedRegion, selectedStates, selectedCities, selectedVibe, selectedDays, priceRange]
+    [priceRange, selectedCities, selectedDays, selectedRegion, selectedStates, selectedVibe, tours]
   );
 
   return {

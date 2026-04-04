@@ -18,7 +18,8 @@ const AboutCTASection = () => (
           Ready to explore your next adventure?
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-          Let’s build a trip that feels smooth, memorable, and designed around the way you actually want to travel.
+          Let's build a trip that feels smooth, memorable, and designed around the way you actually
+          want to travel.
         </p>
         <Link
           to="/tour"
