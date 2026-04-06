@@ -1,26 +1,75 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
-  overflow-x: hidden;
   width: 100%;
   margin: 0;
   padding: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 #root {
   width: 100%;
-  overflow-x: hidden;
 }
 
 @theme {
   --font-primary: "Montserrat", sans-serif;
   --font-script: "Dancing Script", cursive;
   --font-secondary: "Inter", sans-serif;  
+}
+
+@layer base {
+  html.dark {
+    color-scheme: light;
+  }
+  
+  html.dark body {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  
+  html.dark .bg-white,
+  html.dark [class*="bg-white"] {
+    background-color: #ffffff !important;
+  }
+  
+  html.dark .bg-slate-50,
+  html.dark [class*="bg-slate-50"] {
+    background-color: #f8fafc !important;
+  }
+  
+  html.dark .bg-slate-100,
+  html.dark [class*="bg-slate-100"] {
+    background-color: #f1f5f9 !important;
+  }
+  
+  html.dark .bg-slate-950,
+  html.dark [class*="bg-slate-950"] {
+    background-color: #020617 !important;
+  }
+  
+  html.dark .bg-gradient-to-br.from-slate-950 {
+    background: linear-gradient(to bottom right, #020617, #0f172a) !important;
+  }
 }
 
 @layer utilities {
@@ -121,3 +170,17 @@ html, body {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Dark mode scrollbar */
+.dark .custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748b; }

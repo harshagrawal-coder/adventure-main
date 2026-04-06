@@ -88,7 +88,7 @@ const Header = () => {
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between md:h-28">
           <Link to="/" className="relative z-[1100]">
-            <h1 className="font-primary text-base font-bold uppercase tracking-[0.2em] text-white drop-shadow-lg sm:text-xl md:text-2xl">
+            <h1 className="font-primary text-base font-bold uppercase tracking-[0.2em] text-white drop-shadow-lg sm:text-xl md:text-2xl dark:text-white dark:drop-shadow-none">
               Prime <span className="text-orange-500">Holiday</span>
             </h1>
           </Link>
@@ -100,7 +100,7 @@ const Header = () => {
                 to={link.path}
                 onClick={() => setIsAccountMenuOpen(false)}
                 className={`font-primary text-[10px] font-bold uppercase tracking-[0.2em] transition-all hover:text-orange-500 xl:text-xs ${
-                  location.pathname === link.path ? "text-orange-500" : "text-white"
+                  location.pathname === link.path ? "text-orange-500" : "text-white dark:text-slate-200"
                 }`}
               >
                 {link.name}

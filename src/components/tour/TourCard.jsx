@@ -3,6 +3,14 @@ import { FaArrowRight, FaClock, FaMapMarkerAlt, FaStar } from "react-icons/fa";
 import LazyImage from "../ui/LazyImage";
 import { getStartingPrice } from "./tourUtils";
 
+const API_URL = "http://localhost:5000";
+
+const getImageSrc = (image) => {
+  if (!image) return "https://placehold.co/600x400?text=No+Image";
+  if (image.startsWith("http") || image.startsWith("data:")) return image;
+  return `${API_URL}${image}`;
+};
+
 const TourCard = ({ tour, isHome = false }) => {
   const imageHeight = isHome ? "h-60 sm:h-64" : "h-40 sm:h-44";
   const cardPadding = isHome ? "p-5 sm:p-6" : "p-4";
@@ -14,7 +22,7 @@ const TourCard = ({ tour, isHome = false }) => {
     >
       <div className={`relative overflow-hidden ${imageHeight}`}>
         <LazyImage
-          src={tour.image}
+          src={getImageSrc(tour.image)}
           alt={tour.name}
           wrapperClassName="h-full w-full"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

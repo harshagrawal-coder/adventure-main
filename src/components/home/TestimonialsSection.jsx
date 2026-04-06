@@ -14,6 +14,9 @@ const TestimonialsSection = () => {
     handleNext,
     handleTouchStart,
     handleTouchEnd,
+    containerRef,
+    trackRef,
+    translateX,
   } = useTestimonialSlider(testimonials.length);
 
   return (
@@ -69,12 +72,17 @@ const TestimonialsSection = () => {
             </div>
           </div>
 
-          <div className="overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+          <div
+            ref={containerRef}
+            className="overflow-hidden"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <motion.div
-              className="flex"
-              animate={{ x: `-${index * (100 / cardsPerView)}%` }}
+              ref={trackRef}
+              className="flex w-max gap-4"
+              animate={{ x: translateX }}
               transition={{ duration: 0.7, ease: "easeInOut" }}
-              style={{ width: `${(testimonials.length * 100) / cardsPerView}%` }}
             >
               {testimonials.map((item, itemIndex) => {
                 const isVisible = itemIndex >= index && itemIndex < index + cardsPerView;
@@ -84,8 +92,8 @@ const TestimonialsSection = () => {
                 return (
                   <div
                     key={`${item.name}-${itemIndex}`}
-                    className="shrink-0 px-2 sm:px-3"
-                    style={{ width: `${100 / testimonials.length}%` }}
+                    className="flex-shrink-0"
+                    style={{ width: `calc((100vw - 120px) / ${cardsPerView} - ${(cardsPerView - 1) * 16}px / ${cardsPerView})` }}
                   >
                     <TestimonialCard item={item} isActive={isActive} isVisible={isVisible} />
                   </div>

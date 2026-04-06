@@ -181,7 +181,7 @@ const TourExplorerSection = () => {
                   onClick={() => setIsMobileFilterOpen(false)}
                   className="w-full rounded-2xl bg-orange-600 py-5 text-sm font-black uppercase tracking-widest text-white shadow-xl"
                 >
-                  Apply Results
+                  Apply Filter
                 </button>
               </div>
             </div>
@@ -190,8 +190,8 @@ const TourExplorerSection = () => {
       ) : null}
 
       <div className="relative z-20 mx-auto -mt-8 flex max-w-[1440px] flex-col gap-6 px-3 pb-14 sm:-mt-16 sm:gap-8 sm:px-4 md:px-10 lg:flex-row">
-        <aside className="hidden w-[320px] shrink-0 lg:block">
-          <div className="sticky top-6 flex h-[calc(100vh-80px)] flex-col rounded-[2.5rem] border border-white/70 bg-white/80 p-7 shadow-[0_25px_80px_rgba(15,23,42,0.08)] backdrop-blur-md">
+        <aside className="hidden w-[320px] shrink-0 lg:block lg:sticky lg:top-6 lg:h-[calc(100vh-80px)]">
+          <div className="h-full flex flex-col rounded-[2.5rem] border border-white/70 bg-white/80 p-7 shadow-[0_25px_80px_rgba(15,23,42,0.08)] backdrop-blur-md">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-[12px] font-black uppercase tracking-[0.2em] text-slate-800">
                 Discovery Center

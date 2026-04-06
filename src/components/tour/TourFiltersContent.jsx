@@ -1,6 +1,7 @@
 import { FaChevronDown, FaClock, FaMapMarkerAlt, FaMountain } from "react-icons/fa";
 import TourDropdownField from "./TourDropdownField";
-import { tourRegions } from "../../data/tourRegions";
+
+const allRegions = ["All Regions", "North", "South", "East", "WestCentral", "NorthEast"];
 
 const TourFiltersContent = ({
   selectedRegion,
@@ -21,31 +22,20 @@ const TourFiltersContent = ({
   setOpenDropdown,
 }) => (
   <>
-    <div className="space-y-3">
-      <label className="block text-[10px] font-black uppercase italic tracking-widest text-slate-400">
-        01. Region
-      </label>
-      <div className="grid grid-cols-2 gap-2">
-        {tourRegions.map((region) => (
-          <button
-            key={region}
-            onClick={() => {
-              setSelectedRegion(selectedRegion === region ? "" : region);
-              setSelectedStates([]);
-              setSelectedCities([]);
-              setOpenDropdown(null);
-            }}
-            className={`rounded-2xl border py-3 text-[11px] font-bold transition-all ${
-              selectedRegion === region
-                ? "bg-slate-900 text-white shadow-lg"
-                : "border-transparent bg-slate-50 text-slate-400"
-            }`}
-          >
-            {region}
-          </button>
-        ))}
-      </div>
-    </div>
+    <TourDropdownField
+      label="01. Region"
+      id="region"
+      icon={<FaChevronDown />}
+      value={selectedRegion || "All Regions"}
+      options={allRegions}
+      onSelect={(region) => {
+        setSelectedRegion(region === "All Regions" ? "" : region);
+        setSelectedStates([]);
+        setSelectedCities([]);
+      }}
+      openDropdown={openDropdown}
+      setOpenDropdown={setOpenDropdown}
+    />
 
     <TourDropdownField
       label="02. State"

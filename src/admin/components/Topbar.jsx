@@ -1,10 +1,13 @@
 import { FaBars, FaBell, FaSignOutAlt } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAdminAuth } from "../context/AdminAuthContext";
+import { useState, useEffect } from "react";
 
 const Topbar = ({ onOpenSidebar }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { admin, logout } = useAdminAuth();
+  const [unreadCount, setUnreadCount] = useState(3);
 
   const handleLogout = () => {
     logout();
@@ -30,8 +33,16 @@ const Topbar = ({ onOpenSidebar }) => {
       </div>
 
       <div className="flex items-center gap-3">
-        <button className="rounded-full border border-slate-200 bg-white p-3 text-slate-500 shadow-sm transition-colors hover:text-orange-500">
+        <button 
+          onClick={() => navigate("/admin/notifications")}
+          className="relative rounded-full border border-slate-200 bg-white p-3 text-slate-500 shadow-sm transition-colors hover:text-orange-500"
+        >
           <FaBell />
+          {unreadCount > 0 && (
+            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+              {unreadCount}
+            </span>
+          )}
         </button>
         <button
           onClick={handleLogout}

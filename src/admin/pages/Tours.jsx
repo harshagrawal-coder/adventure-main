@@ -1,8 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTours } from "../../context/TourContext";
 import { getStartingPrice } from "../../components/tour/tourUtils";
 import { FaTimes } from "react-icons/fa";
 import { readImageFileAsDataUrl } from "../../utils/readImageFileAsDataUrl";
+import { tourService } from "../../services/api";
+
+const getImageSrc = (image) => {
+  if (!image) return "https://placehold.co/400x300?text=No+Image";
+  if (image.startsWith("http") || image.startsWith("data:")) return image;
+  return `http://localhost:5000${image}`;
+};
 
 const inputClass =
   "w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500";
@@ -18,54 +25,149 @@ const createEditDraft = (tour) => ({
   price: getEditablePrice(tour),
   bestTimeToVisit: tour.bestTimeToVisit || tour.bestTime || "",
   prec: tour.prec || tour.description || "",
-  image: tour.image || "",
 });
 
 const Tours = () => {
-  const { tours, deleteTour, editTour } = useTours();
+  const [tours, setTours] = useState([]);
   const [editingTour, setEditingTour] = useState(null);
   const [uploadError, setUploadError] = useState("");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const fetchTours = async () => {
+      try {
+        const res = await tourService.getAll({ limit: 100 });
+        const backendTours = res.data.tours || [];
+        
+        const mappedTours = backendTours.map(tour => ({
+          id: tour._id,
+          name: tour.title || tour.packageName || "",
+          city: tour.location?.city || tour.city || "",
+          state: tour.location?.state || tour.state || "",
+          mood: tour.category || tour.mood || "",
+          days: tour.duration || tour.days || "",
+          price: tour.price || "",
+          priceRange: tour.price ? `₹${tour.price}` : "",
+          bestTimeToVisit: tour.bestTimeToVisit || "",
+          prec: tour.description || tour.prec || "",
+          image: tour.images?.[0] || tour.image || "",
+          rating: tour.rating || "New",
+          trending: tour.trending || false,
+          featured: tour.featured || false,
+        }));
+        
+        setTours(mappedTours);
+      } catch (err) {
+        console.error("Failed to fetch tours:", err);
+      }
+    };
+    fetchTours();
+  }, []);
 
   const openEditModal = (tour) => {
     setEditingTour(createEditDraft(tour));
     setUploadError("");
     setIsUploadingImage(false);
+    setImageFile(null);
+    setImagePreview(tour.image || "");
   };
 
   const closeEditModal = () => {
     setEditingTour(null);
     setUploadError("");
     setIsUploadingImage(false);
+    setImageFile(null);
+    setImagePreview("");
   };
 
-  const handleEditSubmit = (event) => {
+  const handleEditSubmit = async (event) => {
     event.preventDefault();
-    editTour(editingTour);
-    closeEditModal();
+    setIsSubmitting(true);
+    setUploadError("");
+
+    try {
+      const data = new FormData();
+      data.append("name", editingTour.name);
+      data.append("city", editingTour.city);
+      data.append("state", editingTour.state);
+      data.append("mood", editingTour.mood);
+      data.append("days", editingTour.days);
+      data.append("price", editingTour.price);
+      data.append("bestTimeToVisit", editingTour.bestTimeToVisit);
+      data.append("prec", editingTour.prec);
+      
+      if (imageFile) {
+        data.append("image", imageFile);
+      }
+
+      const response = await tourService.update(editingTour.id, data);
+
+      if (response.status !== 200 && response.status !== 201) {
+        throw new Error(response.data.error || "Failed to update tour");
+      }
+
+      const updatedTour = response.data;
+      setTours(tours.map(t => t.id === updatedTour.id ? updatedTour : t));
+      closeEditModal();
+    } catch (error) {
+      setUploadError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleEditImageUpload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    const validTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+    if (!validTypes.includes(file.type)) {
+      setUploadError("Please select a valid image (JPG, PNG, or JPEG)");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError("Image must be less than 5MB");
+      return;
+    }
+
     setIsUploadingImage(true);
     setUploadError("");
 
     try {
       const image = await readImageFileAsDataUrl(file);
-      setEditingTour((current) => (current ? { ...current, image } : current));
+      setImageFile(file);
+      setImagePreview(image);
     } catch (error) {
       setUploadError(error.message);
     } finally {
       setIsUploadingImage(false);
-      event.target.value = "";
     }
   };
 
   const handleEditChange = (field, value) => {
     setEditingTour((current) => (current ? { ...current, [field]: value } : current));
     setUploadError("");
+  };
+
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    setImagePreview("");
+    setUploadError("");
+  };
+
+  const handleDeleteTour = async (id) => {
+    if (window.confirm("Delete this tour?")) {
+      try {
+        await tourService.delete(id);
+        setTours(tours.filter(t => t.id !== id));
+      } catch (error) {
+        console.error("Failed to delete tour:", error);
+      }
+    }
   };
 
   return (
@@ -83,7 +185,7 @@ const Tours = () => {
           >
             {tour.image ? (
               <img
-                src={tour.image}
+                src={getImageSrc(tour.image)}
                 alt={tour.name}
                 className="mb-4 h-40 w-full rounded-[1rem] object-cover"
               />
@@ -113,7 +215,7 @@ const Tours = () => {
                   Edit
                 </button>
                 <button
-                  onClick={() => deleteTour(tour.id)}
+                  onClick={() => handleDeleteTour(tour.id)}
                   className="flex-1 rounded-full bg-red-50 py-2 text-[10px] font-black uppercase text-red-500 transition-colors hover:bg-red-500 hover:text-white"
                 >
                   Delete
@@ -193,20 +295,18 @@ const Tours = () => {
 
               <label className="flex flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-sm text-slate-600">
                 <span className="font-semibold text-slate-800">Replace image</span>
-                <input type="file" accept="image/*" onChange={handleEditImageUpload} className="text-sm" />
+                <input 
+                  type="file" 
+                  accept="image/jpeg,image/jpg,image/png,image/webp" 
+                  onChange={handleEditImageUpload} 
+                  className="text-sm" 
+                />
                 <span className="text-xs text-slate-500">
                   {isUploadingImage
-                    ? "Uploading image..."
-                    : "Upload a new tour image from your device, or keep the current one below."}
+                    ? "Processing image..."
+                    : "JPG, PNG up to 5MB. Leave empty to keep current image."}
                 </span>
               </label>
-
-              <input
-                value={editingTour.image}
-                onChange={(event) => handleEditChange("image", event.target.value)}
-                className={inputClass}
-                placeholder="Or paste an image URL"
-              />
 
               {uploadError ? (
                 <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
@@ -214,20 +314,22 @@ const Tours = () => {
                 </div>
               ) : null}
 
-              {editingTour.image ? (
+              {imagePreview ? (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
-                    <p className="text-sm font-semibold text-slate-800">Current Preview</p>
+                    <p className="text-sm font-semibold text-slate-800">
+                      {imagePreview.startsWith("data:") ? "New Image Preview" : "Current Image"}
+                    </p>
                     <button
                       type="button"
-                      onClick={() => handleEditChange("image", "")}
+                      onClick={handleRemoveImage}
                       className="rounded-full border border-slate-200 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-500"
                     >
                       Remove Image
                     </button>
                   </div>
                   <img
-                    src={editingTour.image}
+                    src={imagePreview}
                     alt={editingTour.name}
                     className="h-64 w-full rounded-[1rem] object-cover"
                   />
@@ -243,9 +345,10 @@ const Tours = () => {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-orange-600 py-4 text-[12px] font-black uppercase tracking-widest text-white hover:bg-orange-700"
+                disabled={isSubmitting}
+                className="w-full rounded-xl bg-orange-600 py-4 text-[12px] font-black uppercase tracking-widest text-white hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Save Changes
+                {isSubmitting ? "Saving..." : "Save Changes"}
               </button>
             </form>
           </div>

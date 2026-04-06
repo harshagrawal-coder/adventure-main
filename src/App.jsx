@@ -27,6 +27,13 @@ const AdminUsersPage = lazy(() => import("./admin/pages/Users"));
 const AdminMessagesPage = lazy(() => import("./admin/pages/Messages"));
 const AdminGalleryPage = lazy(() => import("./admin/pages/Gallery"));
 const AdminSettingsPage = lazy(() => import("./admin/pages/Settings"));
+const AdminTestimonialsPage = lazy(() => import("./admin/pages/Testimonials"));
+const AdminCategoriesPage = lazy(() => import("./admin/pages/Categories"));
+const AdminCouponsPage = lazy(() => import("./admin/pages/Coupons"));
+const AdminReviewsPage = lazy(() => import("./admin/pages/Reviews"));
+const AdminActivityPage = lazy(() => import("./admin/pages/ActivityLogs"));
+const AdminAnalyticsPage = lazy(() => import("./admin/pages/Analytics"));
+const AdminNotificationsPage = lazy(() => import("./admin/pages/Notifications"));
 
 // User Dashboard
 const UserLayout = lazy(() => import("./user/layout/UserLayout"));
@@ -34,6 +41,8 @@ const DashboardHome = lazy(() => import("./user/pages/DashboardHome"));
 const Bookings = lazy(() => import("./user/pages/Bookings"));
 const SavedTrips = lazy(() => import("./user/pages/SavedTrips"));
 const Profile = lazy(() => import("./user/pages/Profile"));
+
+const ReservePage = lazy(() => import("./pages/ReservePage"));
 
 const PublicApp = () => (
   <MainLayout>
@@ -49,6 +58,7 @@ const PublicApp = () => (
       <Route path="/tours" element={<TourPage />} />
       <Route path="/tour/:id" element={<TourDetailsPage />} />
       <Route path="/tours/:id" element={<TourDetailsPage />} />
+      <Route path="/reserve" element={<ReservePage />} />
       <Route path="/gallery" element={<GalleryPage />} />
     </Routes>
   </MainLayout>
@@ -82,9 +92,16 @@ const AdminApp = () => (
       <Route path="tours/new" element={<AdminAddTourPage />} />
       <Route path="blog" element={<AdminBlogPage />} />
       <Route path="blog/new" element={<AdminAddBlogPage />} />
+      <Route path="testimonials" element={<AdminTestimonialsPage />} />
+      <Route path="categories" element={<AdminCategoriesPage />} />
+      <Route path="gallery" element={<AdminGalleryPage />} />
+      <Route path="coupons" element={<AdminCouponsPage />} />
+      <Route path="reviews" element={<AdminReviewsPage />} />
       <Route path="users" element={<AdminUsersPage />} />
       <Route path="messages" element={<AdminMessagesPage />} />
-      <Route path="gallery" element={<AdminGalleryPage />} />
+      <Route path="activity" element={<AdminActivityPage />} />
+      <Route path="analytics" element={<AdminAnalyticsPage />} />
+      <Route path="notifications" element={<AdminNotificationsPage />} />
       <Route path="settings" element={<AdminSettingsPage />} />
     </Route>
     <Route path="*" element={<Navigate to="/admin" replace />} />

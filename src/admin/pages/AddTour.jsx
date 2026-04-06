@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useTours } from "../../context/TourContext";
 import { readImageFileAsDataUrl } from "../../utils/readImageFileAsDataUrl";
 
+const API_URL = "http://localhost:5000";
+
 const initialState = {
   name: "",
   city: "",
@@ -9,9 +11,13 @@ const initialState = {
   mood: "",
   days: "",
   price: "",
+  discount: "",
+  seasonalPricing: "regular",
+  availability: "available",
+  packageName: "",
+  packageDescription: "",
   bestTimeToVisit: "",
   prec: "",
-  image: "",
 };
 
 const inputClassName =
@@ -20,9 +26,12 @@ const inputClassName =
 const AddTour = () => {
   const { addTour } = useTours();
   const [formData, setFormData] = useState(initialState);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -35,33 +44,86 @@ const AddTour = () => {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    const validTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+    if (!validTypes.includes(file.type)) {
+      setUploadError("Please select a valid image (JPG, PNG, or JPEG)");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError("Image must be less than 5MB");
+      return;
+    }
+
     setIsUploadingImage(true);
     setUploadError("");
     setSubmitted(false);
 
     try {
       const image = await readImageFileAsDataUrl(file);
-      setFormData((current) => ({ ...current, image }));
+      setImageFile(file);
+      setImagePreview(image);
     } catch (error) {
       setUploadError(error.message);
     } finally {
       setIsUploadingImage(false);
-      event.target.value = "";
     }
   };
 
   const handleRemoveImage = () => {
-    setFormData((current) => ({ ...current, image: "" }));
+    setImageFile(null);
+    setImagePreview("");
     setUploadError("");
     setSubmitted(false);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    addTour(formData);
-    setSubmitted(true);
+    setIsSubmitting(true);
     setUploadError("");
-    setFormData(initialState);
+
+    try {
+      const data = new FormData();
+      data.append("name", formData.name);
+      data.append("city", formData.city);
+      data.append("state", formData.state);
+      data.append("mood", formData.mood);
+      data.append("days", formData.days);
+      data.append("price", formData.price);
+      data.append("discount", formData.discount || "0");
+      data.append("seasonalPricing", formData.seasonalPricing);
+      data.append("availability", formData.availability);
+      data.append("packageName", formData.packageName);
+      data.append("packageDescription", formData.packageDescription);
+      data.append("bestTimeToVisit", formData.bestTimeToVisit);
+      data.append("prec", formData.prec);
+      if (imageFile) {
+        data.append("image", imageFile);
+      }
+
+      const response = await fetch(`${API_URL}/api/tours`, {
+        method: "POST",
+        body: data,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to create tour");
+      }
+
+      const newTour = await response.json();
+      addTour(newTour);
+
+      setSubmitted(true);
+      setUploadError("");
+      setFormData(initialState);
+      setImageFile(null);
+      setImagePreview("");
+    } catch (error) {
+      setUploadError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -126,6 +188,40 @@ const AddTour = () => {
             required
           />
           <input
+            name="discount"
+            value={formData.discount}
+            onChange={handleChange}
+            placeholder="Discount % (optional)"
+            className={inputClassName}
+          />
+          <select
+            name="seasonalPricing"
+            value={formData.seasonalPricing}
+            onChange={handleChange}
+            className={inputClassName}
+          >
+            <option value="regular">Regular Pricing</option>
+            <option value="peak">Peak Season</option>
+            <option value="off">Off Season</option>
+          </select>
+          <select
+            name="availability"
+            value={formData.availability}
+            onChange={handleChange}
+            className={inputClassName}
+          >
+            <option value="available">Available</option>
+            <option value="limited">Limited Availability</option>
+            <option value="soldout">Sold Out</option>
+          </select>
+          <input
+            name="packageName"
+            value={formData.packageName}
+            onChange={handleChange}
+            placeholder="Package name (e.g., Gold Package)"
+            className={inputClassName}
+          />
+          <input
             name="bestTimeToVisit"
             value={formData.bestTimeToVisit}
             onChange={handleChange}
@@ -135,21 +231,18 @@ const AddTour = () => {
 
           <label className="flex flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-sm text-slate-600">
             <span className="font-semibold text-slate-800">Upload tour image</span>
-            <input type="file" accept="image/*" onChange={handleImageUpload} className="text-sm" />
+            <input 
+              type="file" 
+              accept="image/jpeg,image/jpg,image/png,image/webp" 
+              onChange={handleImageUpload} 
+              className="text-sm"
+            />
             <span className="text-xs text-slate-500">
               {isUploadingImage
-                ? "Uploading image..."
-                : "Choose an image from your device to save with this tour."}
+                ? "Processing image..."
+                : "JPG, PNG up to 5MB"}
             </span>
           </label>
-
-          <input
-            name="image"
-            value={formData.image}
-            onChange={handleChange}
-            placeholder="Or paste an image URL"
-            className={`${inputClassName} md:col-span-2`}
-          />
 
           {uploadError ? (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 md:col-span-2">
@@ -157,7 +250,7 @@ const AddTour = () => {
             </div>
           ) : null}
 
-          {formData.image ? (
+          {imagePreview ? (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 md:col-span-2">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-slate-800">Image Preview</p>
@@ -170,7 +263,7 @@ const AddTour = () => {
                 </button>
               </div>
               <img
-                src={formData.image}
+                src={imagePreview}
                 alt="Tour preview"
                 className="h-56 w-full rounded-[1rem] object-cover"
               />
@@ -182,16 +275,27 @@ const AddTour = () => {
             value={formData.prec}
             onChange={handleChange}
             placeholder="Short tour description"
-            rows="5"
+            rows="3"
+            className={`${inputClassName} resize-none md:col-span-2`}
+          />
+          <textarea
+            name="packageDescription"
+            value={formData.packageDescription}
+            onChange={handleChange}
+            placeholder="Package description (included meals, activities, etc.)"
+            rows="3"
             className={`${inputClassName} resize-none md:col-span-2`}
           />
 
           <div className="flex items-center justify-between gap-4 pt-2 md:col-span-2">
             <p className="text-sm text-slate-500">
-              New tours are saved locally for now, including uploaded images.
+              Tour with image will be saved to server.
             </p>
-            <button className="rounded-full bg-slate-950 px-6 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600">
-              Save Tour
+            <button 
+              disabled={isSubmitting}
+              className="rounded-full bg-slate-950 px-6 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? "Saving..." : "Save Tour"}
             </button>
           </div>
         </form>

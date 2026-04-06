@@ -1,11 +1,11 @@
 import { Link, useParams } from "react-router-dom";
+import { useTours } from "../context/TourContext";
 import TourDetail from "../components/tour/TourDetail";
-import toursData from "../data/toursData.json";
 
 const TourDetailsPage = () => {
   const { id } = useParams();
-  const tourId = Number(id);
-  const tour = toursData.find((item) => item.id === tourId);
+  const { tours } = useTours();
+  const tour = tours.find((item) => String(item.id) === String(id));
 
   if (!tour) {
     return (
@@ -40,8 +40,8 @@ const TourDetailsPage = () => {
     );
   }
 
-  const relatedTours = toursData
-    .filter((item) => item.id !== tour.id && (item.region === tour.region || item.mood === tour.mood))
+  const relatedTours = tours
+    .filter((item) => String(item.id) !== String(id) && (item.region === tour.region || item.mood === tour.mood))
     .slice(0, 3);
 
   return <TourDetail tour={tour} relatedTours={relatedTours} />;

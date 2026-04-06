@@ -7,16 +7,19 @@ const AdminLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-orange-50/40 text-slate-900">
-      <div className="flex min-h-screen">
-        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+    <div className="flex h-screen w-full bg-gray-50">
+      {/* Sidebar - fixed position on mobile, relative on desktop */}
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <Topbar onOpenSidebar={() => setIsSidebarOpen(true)} />
-          <main className="flex-1 px-4 py-6 sm:px-6">
+      {/* Main content area */}
+      <div className="flex flex-1 flex-col min-h-screen overflow-hidden lg:ml-0">
+        <Topbar onOpenSidebar={() => setIsSidebarOpen(true)} />
+        
+        <main className="flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 hide-scrollbar">
+          <div className="mx-auto max-w-7xl">
             <Outlet />
-          </main>
-        </div>
+          </div>
+        </main>
       </div>
     </div>
   );

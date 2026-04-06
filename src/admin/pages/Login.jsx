@@ -15,7 +15,7 @@ const Login = () => {
     setError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!formData.email.trim() || !formData.password.trim()) {
@@ -23,7 +23,7 @@ const Login = () => {
       return;
     }
 
-    const result = login(formData);
+    const result = await login(formData.email, formData.password);
 
     if (!result.success) {
       setError(result.message);
@@ -75,7 +75,7 @@ const Login = () => {
         </form>
 
         <div className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-500">
-          Demo login: <span className="font-semibold text-slate-900">admin@primeholiday.in / admin123</span>
+          Demo login: <span className="font-semibold text-slate-900">admin@primeholiday.com / admin123</span>
         </div>
       </div>
     </div>

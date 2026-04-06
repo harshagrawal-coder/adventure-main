@@ -21,7 +21,8 @@ const TourCTASection = ({ city }) => (
 
           <div className="flex flex-wrap gap-3">
             <Link
-              to="/contact"
+              to="/reserve"
+              state={{ tour: { name: city, city, state: "", days: "", basePrice: 0, rating: 0 } }}
               className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600"
             >
               Reserve Now

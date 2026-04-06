@@ -1,67 +1,76 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
+import { authService } from "../../services/api";
 
 const ADMIN_STORAGE_KEY = "prime-holiday-admin-auth";
-const ADMIN_EMAIL = "admin@primeholiday.in";
-const ADMIN_PASSWORD = "admin123";
 
 const AdminAuthContext = createContext(null);
 
-const readStoredAdmin = () => {
-  try {
-    const stored = localStorage.getItem(ADMIN_STORAGE_KEY);
-    return stored ? JSON.parse(stored) : null;
-  } catch {
-    localStorage.removeItem(ADMIN_STORAGE_KEY);
-    return null;
-  }
-};
-
 export const AdminAuthProvider = ({ children }) => {
-  const [admin, setAdmin] = useState(readStoredAdmin);
+  const [admin, setAdmin] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const login = useCallback(({ email, password }) => {
-    if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+  useEffect(() => {
+    const token = localStorage.getItem("adminToken");
+    const savedAdmin = localStorage.getItem(ADMIN_STORAGE_KEY);
+    
+    if (token && savedAdmin) {
+      setAdmin(JSON.parse(savedAdmin));
+      checkAuth();
+    }
+    setLoading(false);
+  }, []);
+
+  const checkAuth = async () => {
+    try {
+      const res = await authService.getMe();
+      setAdmin(res.data.user);
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(res.data.user));
+    } catch (error) {
+      logout();
+    }
+  };
+
+  const login = async (email, password) => {
+    try {
+      const res = await authService.login({ email, password });
+      const { token, user } = res.data;
+      
+      if (user.role !== "admin") {
+        return { success: false, message: "Access denied. Admin only." };
+      }
+      
+      localStorage.setItem("adminToken", token);
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(user));
+      setAdmin(user);
+      
+      return { success: true };
+    } catch (error) {
       return {
         success: false,
-        message: "Invalid admin credentials. Try admin@primeholiday.in / admin123",
+        message: error.response?.data?.message || "Login failed",
       };
     }
+  };
 
-    const nextAdmin = {
-      name: "Prime Holiday Admin",
-      email: ADMIN_EMAIL,
-    };
-
-    setAdmin(nextAdmin);
-    localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(nextAdmin));
-
-    return { success: true };
-  }, []);
-
-  const logout = useCallback(() => {
-    setAdmin(null);
+  const logout = () => {
+    localStorage.removeItem("adminToken");
     localStorage.removeItem(ADMIN_STORAGE_KEY);
-  }, []);
+    setAdmin(null);
+  };
 
-  const value = useMemo(
-    () => ({
-      admin,
-      isAuthenticated: Boolean(admin),
-      login,
-      logout,
-    }),
-    [admin, login, logout]
+  return (
+    <AdminAuthContext.Provider value={{ admin, login, logout, loading, isAuthenticated: !!admin }}>
+      {children}
+    </AdminAuthContext.Provider>
   );
-
-  return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>;
 };
 
 export const useAdminAuth = () => {
   const context = useContext(AdminAuthContext);
-
   if (!context) {
     throw new Error("useAdminAuth must be used inside AdminAuthProvider");
   }
-
   return context;
 };
+
+export default AdminAuthContext;
