@@ -23,9 +23,9 @@ const BlogGrid = ({ posts }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, delay: index * 0.05 }}
-          className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}
+          className="flex"
         >
-          <BlogCard post={post} variant={index === 0 ? "large" : "default"} />
+          <BlogCard post={post} variant="default" />
         </motion.div>
       ))}
     </div>

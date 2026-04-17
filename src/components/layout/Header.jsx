@@ -112,7 +112,7 @@ const Header = () => {
                 <button
                   type="button"
                   onClick={() => setIsAccountMenuOpen((open) => !open)}
-                  className={`flex items-center gap-2 rounded-full border p-1 pr-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500/10 ${
+                    className={`flex items-center gap-2 rounded-full border p-1 pr-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-500 hover:bg-orange-500/10 ${
                     isAccountActive || isAccountMenuOpen
                       ? "border-orange-500 bg-orange-500/10"
                       : "border-white/30 bg-white/10 backdrop-blur-md"

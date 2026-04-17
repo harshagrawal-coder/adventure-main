@@ -130,7 +130,7 @@ const Messages = () => {
         {filteredMessages.length > 0 ? filteredMessages.map((m, index) => (
           <div 
             key={m.id} 
-            className={`group relative overflow-hidden rounded-[1.5rem] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${m.status === "Resolved" ? "bg-slate-50 border border-slate-100" : "bg-white border border-transparent"}`}
+            className={`group relative overflow-hidden rounded-[1.5rem] p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${m.status === "Resolved" ? "bg-slate-50 border border-slate-100" : "bg-white border border-transparent"}`}
           >
             {m.status === "New" && (
               <div className="absolute left-0 top-0 bottom-0 w-1 bg-orange-500 rounded-l-[1.5rem]" />

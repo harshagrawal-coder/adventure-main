@@ -1,4 +1,4 @@
-﻿import Tour from "../models/Tour.js";
+import Tour from "../models/Tour.js";
 import { deleteFiles } from "../middleware/upload.js";
 
 export const getTours = async (req, res) => {
@@ -72,8 +72,20 @@ export const createTour = async (req, res) => {
       }
     }
 
+    const { name, city, state, mood, days, prec, discount, ...restBody } = req.body;
+
     const tourData = {
-      ...req.body,
+      title: name || req.body.title,
+      location: {
+        city: city || (req.body.location && req.body.location.city),
+        state: state || (req.body.location && req.body.location.state),
+      },
+      category: mood || req.body.category,
+      duration: days || req.body.duration,
+      description: prec || req.body.description,
+      price: req.body.price,
+      discountPrice: discount || req.body.discountPrice || 0,
+      ...restBody,
       images,
     };
 
@@ -111,10 +123,24 @@ export const updateTour = async (req, res) => {
       }
     }
 
+    const { name, city, state, mood, days, prec, discount, ...restBody } = req.body;
+
     const updateData = {
-      ...req.body,
+      ...restBody,
       images,
     };
+
+    if (name) updateData.title = name;
+    if (city || state) {
+      updateData.location = {
+        city: city || tour.location?.city,
+        state: state || tour.location?.state
+      };
+    }
+    if (mood) updateData.category = mood;
+    if (days) updateData.duration = days;
+    if (prec) updateData.description = prec;
+    if (discount !== undefined) updateData.discountPrice = discount;
 
     const updatedTour = await Tour.findByIdAndUpdate(
       req.params.id,

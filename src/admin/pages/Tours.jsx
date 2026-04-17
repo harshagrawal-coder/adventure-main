@@ -100,7 +100,7 @@ const Tours = () => {
       data.append("prec", editingTour.prec);
       
       if (imageFile) {
-        data.append("image", imageFile);
+        data.append("images", imageFile);
       }
 
       const response = await tourService.update(editingTour.id, data);
@@ -181,7 +181,7 @@ const Tours = () => {
         {tours.slice(0, 12).map((tour) => (
           <div
             key={tour.id}
-            className="rounded-[1.5rem] bg-white p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="rounded-[1.5rem] bg-white p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             {tour.image ? (
               <img

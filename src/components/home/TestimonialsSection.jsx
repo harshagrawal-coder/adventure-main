@@ -57,14 +57,14 @@ const TestimonialsSection = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={handlePrev}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/75 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-orange-500 hover:text-white hover:shadow-lg hover:shadow-orange-500/25"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/75 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-orange-400 hover:text-white hover:shadow-lg hover:shadow-orange-400/15"
                 aria-label="Previous testimonials"
               >
                 <FaArrowLeft />
               </button>
               <button
                 onClick={handleNext}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/75 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-orange-500 hover:text-white hover:shadow-lg hover:shadow-orange-500/25"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/75 text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-orange-400 hover:text-white hover:shadow-lg hover:shadow-orange-400/15"
                 aria-label="Next testimonials"
               >
                 <FaArrowRight />

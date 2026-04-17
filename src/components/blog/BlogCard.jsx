@@ -3,14 +3,12 @@ import { Link } from "react-router-dom";
 import LazyImage from "../ui/LazyImage";
 
 const BlogCard = ({ post, variant = "default" }) => {
-  const isLarge = variant === "large";
-
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className="group block overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/80 shadow-[0_16px_40px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(15,23,42,0.1)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/70 bg-white/80 shadow-[0_16px_40px_rgba(15,23,42,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(15,23,42,0.1)]"
     >
-      <div className={`relative overflow-hidden ${isLarge ? "h-72" : "h-56"}`}>
+      <div className="relative aspect-[3/2] shrink-0 overflow-hidden">
         <LazyImage
           src={post.image}
           alt={post.title}
@@ -23,7 +21,7 @@ const BlogCard = ({ post, variant = "default" }) => {
         </div>
       </div>
 
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
           <span>{post.date}</span>
           <span>{post.readTime}</span>
@@ -34,7 +32,7 @@ const BlogCard = ({ post, variant = "default" }) => {
         </h3>
         <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
 
-        <div className="mt-5">
+        <div className="mt-auto pt-5">
           <div className="mb-2 flex items-center justify-between text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
             <span>Reading Progress</span>
             <span>{post.progress}%</span>

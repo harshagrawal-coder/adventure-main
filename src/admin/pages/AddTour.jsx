@@ -98,11 +98,15 @@ const AddTour = () => {
       data.append("bestTimeToVisit", formData.bestTimeToVisit);
       data.append("prec", formData.prec);
       if (imageFile) {
-        data.append("image", imageFile);
+        data.append("images", imageFile);
       }
 
       const response = await fetch(`${API_URL}/api/tours`, {
         method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          // ✅ NO Content-Type here
+        },
         body: data,
       });
 
@@ -231,10 +235,10 @@ const AddTour = () => {
 
           <label className="flex flex-col gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-3 text-sm text-slate-600">
             <span className="font-semibold text-slate-800">Upload tour image</span>
-            <input 
-              type="file" 
-              accept="image/jpeg,image/jpg,image/png,image/webp" 
-              onChange={handleImageUpload} 
+            <input
+              type="file"
+              accept="image/jpeg,image/jpg,image/png,image/webp"
+              onChange={handleImageUpload}
               className="text-sm"
             />
             <span className="text-xs text-slate-500">
@@ -265,7 +269,7 @@ const AddTour = () => {
               <img
                 src={imagePreview}
                 alt="Tour preview"
-                className="h-56 w-full rounded-[1rem] object-cover"
+                className="h-32 w-auto rounded-[1rem] object-contain"
               />
             </div>
           ) : null}
@@ -291,7 +295,7 @@ const AddTour = () => {
             <p className="text-sm text-slate-500">
               Tour with image will be saved to server.
             </p>
-            <button 
+            <button
               disabled={isSubmitting}
               className="rounded-full bg-slate-950 px-6 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
             >

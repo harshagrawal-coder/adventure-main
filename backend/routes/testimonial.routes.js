@@ -14,8 +14,10 @@ const router = express.Router();
 router.get("/", getTestimonials);
 router.get("/:id", getTestimonial);
 
-router.post("/", createTestimonial);
-router.put("/:id", protect, admin, updateTestimonial);
+import { uploadSingle } from "../middleware/upload.js";
+
+router.post("/", protect, admin, uploadSingle, createTestimonial);
+router.put("/:id", protect, admin, uploadSingle, updateTestimonial);
 router.put("/:id/toggle", protect, admin, toggleTestimonialStatus);
 router.delete("/:id", protect, admin, deleteTestimonial);
 

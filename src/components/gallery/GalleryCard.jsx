@@ -8,9 +8,9 @@ const GalleryCard = ({ item, onClick }) => (
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.35 }}
     onClick={() => onClick(item)}
-    className={`group mb-5 block w-full break-inside-avoid overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/70 text-left shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${item.heightClass}`}
+    className="group mb-6 block w-full overflow-hidden rounded-[1.5rem] border border-white/70 bg-white/70 text-left shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
   >
-    <div className="relative h-full overflow-hidden">
+    <div className="relative aspect-[3/2] overflow-hidden">
       <LazyImage
         src={item.image}
         alt={item.title}

@@ -8,15 +8,15 @@ const ContactPage = () => (
   <>
     <ContactHeroSection />
 
-    <section className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/45 to-sky-50/45 py-16 md:py-24">
-      <div className="absolute left-0 top-10 h-56 w-56 rounded-full bg-orange-200/25 blur-3xl" />
-      <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-sky-200/25 blur-3xl" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-orange-50/50 via-white to-sky-50/30 py-12 md:py-16">
+      <div className="absolute left-1/4 top-0 h-72 w-72 rounded-full bg-orange-200/20 blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-sky-200/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+        <div className="grid gap-8 xl:grid-cols-2">
           <ContactForm />
 
-          <div className="space-y-8">
+          <div className="space-y-5">
             <ContactInfo />
             <MapSection />
           </div>

@@ -106,7 +106,7 @@ const Dashboard = () => {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map(({ label, value, icon: Icon, tone, trend }) => (
-          <div key={label} className="group relative rounded-[1.5rem] bg-white p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div key={label} className="group relative rounded-[1.5rem] bg-white p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
             <div className="flex items-start justify-between">
               <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
                 <Icon size={18} />
@@ -115,7 +115,6 @@ const Dashboard = () => {
             </div>
             <p className="mt-4 text-[11px] font-black uppercase tracking-[0.22em] text-slate-400">{label}</p>
             <p className="mt-2 text-3xl font-black tracking-tight text-slate-900">{value}</p>
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-orange-600 opacity-0 group-hover:opacity-100 transition-opacity rounded-b-[1.5rem]" />
           </div>
         ))}
       </div>
@@ -138,7 +137,7 @@ const Dashboard = () => {
               <p className="text-[11px] font-black uppercase tracking-[0.3em] text-orange-500 mb-4">Quick Metrics</p>
               <div className="grid grid-cols-3 gap-4">
                 {quickStats.map(({ label, value, icon: Icon, color }) => (
-                  <div key={label} className="text-center p-4 rounded-2xl bg-white">
+                  <div key={label} className="text-center p-4 rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1">
                     <Icon className={`mx-auto mb-2 ${color}`} size={20} />
                     <p className="text-2xl font-black text-slate-900">{value}</p>
                     <p className="text-xs text-slate-500 mt-1">{label}</p>

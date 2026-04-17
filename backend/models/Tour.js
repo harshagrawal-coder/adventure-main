@@ -27,7 +27,6 @@ const tourSchema = new mongoose.Schema({
   category: {
     type: String,
     required: [true, "Please provide category"],
-    enum: ["Adventure", "Beaches", "Spiritual", "Nature", "Hill Station", "Cultural"],
   },
   images: [{
     type: String,
