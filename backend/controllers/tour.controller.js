@@ -1,4 +1,4 @@
-import Tour from "../models/Tour.js";
+﻿import Tour from "../models/Tour.js";
 import { deleteFiles } from "../middleware/upload.js";
 
 export const getTours = async (req, res) => {
@@ -56,6 +56,7 @@ export const getTour = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
 
 export const createTour = async (req, res) => {
   try {

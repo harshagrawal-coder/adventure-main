@@ -105,7 +105,6 @@ const AddTour = () => {
         method: "POST",
         headers: {
           Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
-          // ✅ NO Content-Type here
         },
         body: data,
       });
